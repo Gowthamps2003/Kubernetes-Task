@@ -1,0 +1,23 @@
+aws --version
+
+curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" \
+  | tar xz -C /tmp
+sudo mv /tmp/eksctl /usr/local/bin
+
+eksctl version 
+kubectl version --client 
+
+eksctl create cluster \
+ --name demo-eks-cluster \
+ --region ap-south-1 \
+ --nodes 3 \
+ --node-type t3.small
+
+kubectl get nodes
+
+kubectl create deployment nginx --image=nginx
+
+kubectl get deployments
+
+kubectl describe svc nginx
+
